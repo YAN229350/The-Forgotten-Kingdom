@@ -25,6 +25,7 @@ void personagem_selecionar(){
 do {
     escolha[0] = 0;
     escolha[1] = 0;
+    system("cls");
 printf("\n================================");
 printf("   \nSELECIONAR PERSONAGEM");
 printf("\n================================");
