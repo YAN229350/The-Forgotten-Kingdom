@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 void menu(){
+    system("cls");
 printf("\n====================================");
 printf("        \nRPG COMBAT SYSTEM");
 printf("\n====================================");
