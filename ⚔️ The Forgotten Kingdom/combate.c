@@ -24,11 +24,13 @@ int escolha[3];
 int vida_humano = 0;
 int dano_Monstro = 10;
 int c;
+int curar = 15;
+int quantidade_cura = 0;
         escolha[2] = 0;
         escolha[0] = 0;
         escolha[1] = 0;
         system("cls");
-printf("\n================================");
+printf("================================");
 printf("            \nCOMBATE");
 printf("\n================================");
 
@@ -88,15 +90,18 @@ printf("\n\nInimigo: Goblin");
 printf("\nHP: %d", vida_inimigo);
 
 printf("\n\n[1] Atacar");
-
+printf("\n[2] Curar");
 printf("\n\nEscolha: ");
 scanf("%d", &escolha[1]);
 
 switch(escolha[1]){
 
 case 1:{
-printf("\n\nVocê causou %d de dano!", dano);
+printf("\nVocê causou %d de dano!", dano);
 
+printf("\n\nHP do Goblin: %d", vida_inimigo);
+
+printf("\n\n Continuar...");
 vida_inimigo = vida_inimigo - dano;
 
 if(vida_inimigo <= 0){
@@ -108,10 +113,9 @@ if(vida_inimigo <= 0){
 while ((c = getchar()) != '\n' && c != EOF);
 
 getchar();
-printf("HP do Goblin: %d", vida_inimigo);
 
 system("cls");
-printf("\n\nTurno do globin");
+printf("Turno do globin");
 
 vida_humano = vida_humano - dano_Monstro;
 
@@ -134,6 +138,38 @@ voltar_combate(&escolha[2]);
 
 }//case 1
 break;
+
+case 2: {
+if(quantidade_cura >= 3){
+
+    printf("\nVocê não possuem mais poção de cura");
+
+}else{
+
+vida_humano = vida_humano + curar;
+quantidade_cura++;
+
+if(personagem_escolhido == 1 && vida_humano > 120){
+
+    vida_humano = 120;
+}else if(personagem_escolhido == 2 && vida_humano > 90){
+
+vida_humano = 90;
+}else if(personagem_escolhido == 3 && vida_humano > 70){
+
+vida_humano = 70;
+}
+
+printf("\n\nVocê restaurou 15 pontos da sua Vida");
+
+printf("\nSua vida atual: %d", vida_humano);
+
+}
+
+voltar_combate(&escolha[2]);
+}//case 2
+break;
+
 
 default:
     printf("\nOpção inválida");
