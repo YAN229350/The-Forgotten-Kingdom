@@ -1,93 +1,133 @@
 # ⚔️ The Forgotten Kingdom
 
-**The Forgotten Kingdom** é um projeto de RPG desenvolvido em linguagem C. O objetivo é construir gradualmente um jogo baseado em turnos, aplicando conceitos de programação estruturada, modularização e lógica de desenvolvimento de jogos.
+**The Forgotten Kingdom** é um projeto de RPG desenvolvido em linguagem C, com funcionamento pelo terminal. O objetivo é construir, gradualmente, um jogo com sistemas próprios de combate, personagens, inventário e progressão.
 
-O projeto está em sua fase inicial de desenvolvimento.
+O projeto está sendo desenvolvido como parte do meu aprendizado em programação, colocando em prática conceitos fundamentais da linguagem C, como funções, ponteiros, estruturas condicionais, laços de repetição e modularização.
+
+A proposta é desenvolver cada sistema separadamente, mantendo o código organizado e facilitando a implementação de novas funcionalidades conforme o projeto evolui.
 
 ---
 
-## 🎮 Funcionalidades
+## 🏰 Sobre o projeto
 
-### ⚔️ Sistema de personagens
+The Forgotten Kingdom busca reproduzir elementos clássicos de RPGs medievais em uma experiência baseada em texto.
 
-O jogador pode escolher entre três classes:
+O jogador pode escolher uma classe de personagem, enfrentar inimigos, acompanhar seus pontos de vida e consultar os itens disponíveis em seu inventário.
 
-| Classe | Vida (HP) | Dano |
+O desenvolvimento é feito por etapas. Cada atualização adiciona novas mecânicas ou aprimora sistemas já existentes, permitindo que o projeto cresça sem concentrar toda a lógica em um único arquivo.
+
+---
+
+## ⚔️ Funcionalidades implementadas
+
+### 1. Sistema de personagens
+
+O jogo possui três classes jogáveis, cada uma com atributos próprios.
+
+| Classe | Vida máxima | Dano |
 |---|---:|---:|
-| Guerreiro | 120 | 15 |
-| Arqueiro | 90 | 20 |
-| Mago | 70 | 25 |
+| Guerreiro | 120 HP | 15 |
+| Arqueiro | 90 HP | 20 |
+| Mago | 70 HP | 25 |
 
-### 👹 Sistema de combate
+Cada classe apresenta características diferentes, proporcionando variações na experiência de combate.
 
-- Combate por turnos.
-- Sistema de ataque.
+### 2. Sistema de combate
+
+O sistema de combate permite que o jogador enfrente inimigos por meio de escolhas realizadas no terminal.
+
+Atualmente, o sistema conta com:
+
+- Ataque do jogador.
+- Contra-ataque dos inimigos.
 - Cálculo de dano.
-- Controle de pontos de vida.
+- Controle dos pontos de vida.
 - Condições de vitória e derrota.
-- Primeiro inimigo: Goblin.
+- Interação por meio de menus e opções numéricas.
 
-### 📜 Sistema de menus
+O primeiro inimigo implementado é o Goblin, utilizado para testar e desenvolver as mecânicas de combate.
 
-- Menu principal.
-- Seleção de personagens.
-- Navegação entre funcionalidades.
+### 3. Sistema de cura
+
+Foi implementada uma mecânica de recuperação de vida durante o combate.
+
+A Poção de Cura permite:
+
+- Recuperar 15 pontos de vida.
+- Utilizar uma quantidade limitada de poções.
+- Respeitar o limite máximo de vida da classe escolhida.
+- Recuperar a vida sem ultrapassar os atributos máximos do personagem.
+
+Esse sistema adiciona uma nova possibilidade estratégica durante os confrontos.
+
+### 4. Sistema de inventário
+
+Foi desenvolvido um menu de inventário para permitir que o jogador consulte os itens disponíveis no jogo.
+
+Atualmente, o inventário apresenta:
+
+- Poção de Cura.
+- Espada de Ferro.
+- Escudo de Madeira.
+
+Cada item possui uma tela própria com seu nome e uma breve descrição.
+
+Nesta etapa, o inventário funciona como um sistema informativo. A aquisição e o gerenciamento de itens serão desenvolvidos futuramente, com a implementação de uma loja.
 
 ---
 
 ## 🛠️ Tecnologias utilizadas
 
-- **Linguagem:** C
-- **Compilador:** GCC
-- **Padrão:** C11
-- **Ambiente:** MSYS2 UCRT64
-- **Editor:** Code::Blocks
-- **Organização:** arquivos `.c` e `.h`
+| Tecnologia | Utilização |
+|---|---|
+| Linguagem C | Desenvolvimento da lógica do jogo |
+| GCC | Compilação do código-fonte |
+| MSYS2 UCRT64 | Ambiente de desenvolvimento |
+| Git e GitHub | Controle de versão e hospedagem do projeto |
 
 ---
 
-## 📁 Estrutura do projeto
+## 📁 Organização dos arquivos
+
+O projeto utiliza modularização para separar as funcionalidades em diferentes arquivos.
 
 ```text
-The-Forgotten-Kingdom/
+TheForgottenKingdom/
 │
-├── README.md
+├── main.c
 │
-├── src/
-│   ├── main.c
-│   ├── combate.c
-│   ├── menu.c
-│   └── personagem.c
+├── menu.c
+├── menu.h
 │
-└── include/
-    ├── combate.h
-    ├── menu.h
-    └── personagem.h
+├── personagem.c
+├── personagem.h
+│
+├── combate.c
+├── combate.h
+│
+├── inventario.c
+└── inventario.h
 ```
 
-### Organização dos módulos
+Cada módulo possui uma responsabilidade específica:
 
-- `main.c`: ponto de entrada do programa.
-- `combate.c`: lógica do sistema de combate.
-- `menu.c`: funções relacionadas aos menus.
-- `personagem.c`: seleção e gerenciamento dos personagens.
-- `include/`: declarações das funções e cabeçalhos do projeto.
+- **main.c:** ponto de entrada e inicialização do programa.
+- **menu.c / menu.h:** organização dos menus.
+- **personagem.c / personagem.h:** seleção e atributos dos personagens.
+- **combate.c / combate.h:** mecânicas de combate e sistema de cura.
+- **inventario.c / inventario.h:** exibição dos itens e suas descrições.
 
 ---
 
-## ⚙️ Compilação e execução
+## 💻 Como compilar
 
-É necessário ter o GCC instalado.
-
-Abra o terminal na pasta principal do projeto e execute:
-
-### Compilar
+Para compilar o projeto utilizando GCC no ambiente MSYS2 UCRT64, execute:
 
 ```bash
-gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/menu.c src/personagem.c src/combate.c -o RPG.exe
+gcc -Wall -Wextra -std=c11 main.c menu.c personagem.c combate.c inventario.c -o RPG.exe
 ```
 
-### Executar no MSYS2
+Para executar:
 
 ```bash
 ./RPG.exe
@@ -95,30 +135,39 @@ gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/menu.c src/personagem.c src/
 
 ---
 
-## 🚧 Roadmap
+## 🗺️ Próximos objetivos
 
-**Versão atual: 0.1.0 — Protótipo inicial**
+O projeto ainda está em desenvolvimento. Algumas funcionalidades planejadas para as próximas versões são:
 
-Funcionalidades planejadas para as próximas versões:
-
-- [ ] Novos inimigos.
+- [ ] Sistema de loja para compra de itens.
+- [ ] Integração entre loja e inventário.
+- [ ] Sistema de gerenciamento de itens adquiridos.
+- [ ] Implementação de novos inimigos.
+- [ ] Novos equipamentos e itens.
+- [ ] Expansão do sistema de combate.
 - [ ] Novas classes e habilidades.
-- [ ] Sistema de experiência (XP).
-- [ ] Sistema de níveis.
-- [ ] Inventário.
-- [ ] Itens e equipamentos.
-- [ ] Sistema de exploração.
-- [ ] Novas áreas e ambientes.
-- [ ] Sistema de salvamento de progresso.
+- [ ] Sistema de progressão do personagem.
+- [ ] Novas áreas e desafios.
 
 ---
 
-## 🎯 Objetivo do projeto
+## 🎯 Objetivo de aprendizagem
 
-Transformar The Forgotten Kingdom em um RPG cada vez mais completo, desenvolvendo suas mecânicas gradualmente e aprofundando os conhecimentos em linguagem C.
+Além de desenvolver um RPG funcional, este projeto tem como objetivo aprofundar meus conhecimentos em linguagem C e programação em geral.
+
+Durante o desenvolvimento, estou trabalhando com:
+
+- Criação e utilização de funções.
+- Passagem de parâmetros e ponteiros.
+- Estruturas condicionais (`if`, `else` e `switch`).
+- Estruturas de repetição (`while` e `do while`).
+- Manipulação de variáveis e controle de fluxo.
+- Separação de código em arquivos `.c` e `.h`.
+- Organização e manutenção de projetos.
+- Compilação e depuração utilizando GCC.
+
+O desenvolvimento é feito gradualmente, priorizando o aprendizado e a compreensão de cada sistema implementado.
 
 ---
 
-**Status:** Em desenvolvimento.
-
-*Este projeto é experimental e faz parte de uma jornada de aprendizado em programação.*
+**The Forgotten Kingdom — Um RPG em constante desenvolvimento, construído em C, uma funcionalidade de cada vez.**
