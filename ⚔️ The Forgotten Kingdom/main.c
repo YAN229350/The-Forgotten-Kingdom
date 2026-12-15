@@ -1,8 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <windows.h>
+
 #include "menu.h"
 #include "personagem.h"
 #include "combate.h"
+#include "inventario.h"
+
+
+
+
 //função de voltar ao menu principal
 void voltar(int *p){
 printf("\nOpção 1 (voltar)");
@@ -13,6 +20,8 @@ scanf("%d", p);
 
 
 int main(){
+SetConsoleOutputCP(CP_UTF8);
+SetConsoleCP(CP_UTF8);
     //arrays e variável
 int escolha[2];
 
@@ -50,8 +59,9 @@ break;
 
 case 3: {
 
+inventario();
 
-
+voltar(&escolha[1]);
 
 }// case 3
 break;
