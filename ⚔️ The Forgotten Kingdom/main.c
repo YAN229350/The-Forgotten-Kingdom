@@ -6,92 +6,93 @@
 #include "personagem.h"
 #include "combate.h"
 #include "inventario.h"
+#include "loja.h"
 
 
-
-
-//função de voltar ao menu principal
-void voltar(int *p){
-printf("\nOpção 1 (voltar)");
-
-printf("\n\nEscolha: ");
-scanf("%d", p);
-}
-
+int moedas;
 
 int main(){
 SetConsoleOutputCP(CP_UTF8);
 SetConsoleCP(CP_UTF8);
     //arrays e variável
-int escolha[2];
-
+int escolha;
+moedas = 100;
 do {
         // reicialização dos arrays com valor 0
-        escolha[0] = 0;
-        escolha[1] = 0;
+        escolha = 0;
 
   // função do menu
 menu();
 
 // leitura de entrada
-scanf("%d", &escolha[0]);
+scanf("%d", &escolha);
 
-switch(escolha[0]){
+switch(escolha){
 
 // menu de combate
 case 1: {
 
 atacar();
+continue;
 
-voltar(&escolha[1]);
 
 }// case 1
-break;
+
 
 case 2: {
 system("cls");
 personagem_selecionar();
-voltar(&escolha[1]);
+continue;
 
 
 }// case 2
-break;
+
 
 case 3: {
 
 inventario();
+continue;
 
-voltar(&escolha[1]);
 
 }// case 3
-break;
+
 
 case 4: {
 system("cls");
 personagem_status();
-voltar(&escolha[1]);
+continue;
 
 }
-break;
 
+
+//case da loja
 case 5: {
 
-return 0;
+loja();
+continue;
 }
-break;
+
+
+//fim do programa
+case 0: {
+
+return 0;
+
+}
 
 
 default:
-printf("Opção inválida");
-voltar(&escolha[1]);
-break;
+printf("Opção inválida!");
+system("pause");
+continue;
+
 
 }//switch
 
 
 //embaixo do while
-}while(escolha[1] == 1);
 
+}while(1);
 
 
 
